@@ -2,6 +2,7 @@ import { IProduct } from "@/lib/interfaces/product";
 import { Star } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
+import AddToCartBTN from "./AddToCartBTN";
 
 export default function ProductCard({product}:{product: IProduct}){
 
@@ -16,5 +17,6 @@ export default function ProductCard({product}:{product: IProduct}){
         </div>
 
     </Link>
+    <AddToCartBTN productId={product._id}/>
     </>
 }

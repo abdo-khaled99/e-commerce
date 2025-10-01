@@ -1,10 +1,14 @@
-'use client';
+
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 import Navbar from "./_Components/Navbar/Navbar";
+import MainProviders from "@/Providers/MainProviders";
 
 import AuthProvider from "@/context/AuthProvider";
+import { CartContextProvider } from "@/context/CartContext";
+import { Toaster } from "react-hot-toast";  
+import Footer from "./_Components/Footer/Footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -31,16 +35,25 @@ export default function RootLayout({
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {/* <AuthProvider >
+        <AuthProvider>
+                
+                    <CartContextProvider>
+                        <Navbar/>
+          <div className="container mx-auto">
+            {children}
+          </div>
+          <Footer/>
+                    </CartContextProvider>
+                    <Toaster/>
+                
+            </AuthProvider>
+        {/* <MainProviders>
           <Navbar/>
           <div className="container mx-auto">
             {children}
           </div>
-        </AuthProvider> */}
-        <Navbar/>
-          <div className="container mx-auto">
-            {children}
-          </div>
+          <Footer/>
+        </MainProviders> */}
         
         
       </body>

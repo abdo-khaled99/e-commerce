@@ -1,14 +1,14 @@
 import NextAuth, { AuthOptions } from "next-auth"
 import CredentialsProvider from "next-auth/providers/credentials"
 
-export const options : AuthOptions = {
+const authOptions : AuthOptions = {
  providers:[
     CredentialsProvider({
         name:'Credentials',
         credentials:{
             email:{label:'Email',type:'text'},
             password:{label:'Password',type:'password'}},
-            async authorize(credentials,req){
+            async authorize(credentials){
                 const response = await fetch(`https://ecommerce.routemisr.com/api/v1/auth/signin`,{
                     method:'POST',
                     body:JSON.stringify(credentials),
@@ -16,8 +16,10 @@ export const options : AuthOptions = {
                         'Content-Type':'application/json'}})
                 const data = await response.json();
                 if(response.ok && data){
+                    console.log('LOGIN: login success, returning data')
                     return data
                 } else {
+                    console.error('LOGIN: login FAILED, returning null')
                     return null
                 }
             }
@@ -26,7 +28,7 @@ export const options : AuthOptions = {
  session:{
     strategy:'jwt'
  },
- secret: process.env.NEXTAUTH_SECRET,
+ secret: process.env.AUTH_SECRET,
  pages:{
     signIn:'/login',
  },
@@ -41,6 +43,7 @@ export const options : AuthOptions = {
  }
 }
 
-const handler = NextAuth(options)
+const handler = NextAuth(authOptions)
 
-export {handler as GET, handler as POST}
+export {handler as GET, handler as POST, authOptions}
+

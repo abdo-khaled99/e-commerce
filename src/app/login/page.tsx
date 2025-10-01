@@ -9,6 +9,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { redirect, useRouter } from "next/navigation";
 import { signIn } from "next-auth/react";
+import Image from "next/image";
 
 export default function Login(){
 
@@ -36,11 +37,11 @@ export default function Login(){
            const logIn = signIn('credentials',{
             redirect: false,
             email: values.email,
-            password: values.password
-           })
-              logIn.then((res)=>{
+            password: values.password})
+        
+           .then((res)=>{
                 if(res?.ok){
-                    redirect('/')
+                    router.push('/')
                 }
               }).catch((err)=>{
 
@@ -50,8 +51,17 @@ export default function Login(){
     
     
         return <>
-        <main className="w-1/2 mx-auto shadow rounded-xl p-4 my-4 border border-gray-100">
-            <h1 className="my-3 font-bold text-xl">Register Now</h1>
+        <main className="flex justify-center items-center mx-auto shadow rounded-xl p-4 my-4 border border-gray-100">
+            <div className="w-1/2">
+                <Image
+                        src="/images/Untitled.jpg" 
+                        alt="Signup image"
+                        width={500}
+                        height={500}
+                      />
+            </div>
+            <div className="w-1/2">
+                <h1 className="my-3 font-bold text-xl">Register Now</h1>
             <form onSubmit={handleSubmit(handleLogin)} className="flex flex-col">  
                 <div>
                     <Input type="email" placeholder="Enter Your Email" className="p-4 mt-3" {...register("email")}/>
@@ -67,6 +77,7 @@ export default function Login(){
                 </Button>
                 <p className="text-gray-700 text-center">Create New Account ... <Link className="font-bold" href={'/signup'}>Sign Up</Link> </p>
             </form>
+            </div>
     
         </main>
         </>

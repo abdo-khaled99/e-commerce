@@ -10,8 +10,12 @@ import 'swiper/css/navigation';
 // import required modules
 import { Pagination, Navigation } from 'swiper/modules';
 import Image from 'next/image';
+import { notFound } from "next/navigation"
 
 export default function DetailsSlider({images}:{images:string[]}){
+
+    if(!images){
+         return notFound()}
 
     return <div>
         <Swiper 

@@ -8,6 +8,8 @@ import { Button } from "@/components/ui/button";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import signupImg from '@/../../../public/images/images.jpg'
+import Image from "next/image";
 export default function Signup(){
 
     const [errorMsg,setErrorMsg] = useState<null | string>(null)
@@ -60,8 +62,18 @@ export default function Signup(){
 
 
     return <>
-    <main className="w-1/2 mx-auto shadow rounded-xl p-4 my-4 border border-gray-100">
-        <h1 className="my-3 font-bold text-xl">Register Now</h1>
+    <main className="flex justify-center items-center mx-auto shadow rounded-xl p-4 my-4 border border-gray-100">
+        <div className="w-1/2">
+             <Image
+        src="/images/Untitled.jpg" 
+        alt="Signup image"
+        width={500}
+        height={500}
+      />
+    
+        </div>
+        <div className="w-1/2">
+            <h1 className="my-3 font-bold text-xl">Register Now</h1>
         <form onSubmit={handleSubmit(handleRegister)} className="flex flex-col">
             <div>
                 <Input type="text" placeholder="Enter Your Name" className="p-4 mt-3" {...register("name")}/>
@@ -89,6 +101,7 @@ export default function Signup(){
             </Button>
             <p className="text-gray-700 text-center">Already Have Account ... <Link className="font-bold" href={'/login'}>Login</Link> </p>
         </form>
+        </div>
 
     </main>
     </>
